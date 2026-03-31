@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSR Benefits Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6230;
+    --bg: #0d0d0f;
+    --bg-card: #141418;
+    --bg-card2: #1a1a20;
+    --border: #2a2a35;
+    --border-gold: rgba(201,168,76,0.3);
+    --text: #d4d4dc;
+    --text-dim: #7a7a8c;
+    --text-bright: #f0f0f8;
+    --red: #c94c4c;
+    --green: #4caa6b;
+    --blue: #4c7bc9;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --display: 'Bebas Neue', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* SCANLINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d0d0f 0%, #16141a 50%, #0d0d0f 100%);
+    border-bottom: 1px solid var(--border-gold);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 40px 36px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.8;
+  }
+
+  .header h1 {
+    font-family: var(--display);
+    font-size: 64px;
+    letter-spacing: 0.04em;
+    color: var(--text-bright);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .header h1 span {
+    color: var(--gold);
+  }
+
+  .header-sub {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .fee-badge {
+    text-align: right;
+  }
+
+  .fee-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .fee-number {
+    font-family: var(--display);
+    font-size: 42px;
+    color: var(--red);
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+
+  /* VALUE BAR */
+  .value-bar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+  }
+
+  .value-bar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .val-item {
+    flex: 1;
+    padding: 12px 24px;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .val-item:first-child { padding-left: 0; }
+  .val-item:last-child { border-right: none; }
+
+  .val-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .val-number {
+    font-family: var(--display);
+    font-size: 28px;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+
+  .val-number.green { color: var(--green); }
+  .val-number.gold { color: var(--gold); }
+  .val-number.red { color: var(--red); }
+  .val-number.blue { color: var(--blue); }
+
+  .val-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 3px;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg-card2);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* MAIN */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* SECTION */
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    padding: 40px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: 36px;
+    letter-spacing: 0.05em;
+    color: var(--text-bright);
+    line-height: 1;
+  }
+
+  .section-subtitle {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+  }
+
+  .section-total {
+    text-align: right;
+  }
+
+  .section-total-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .section-total-value {
+    font-family: var(--display);
+    font-size: 30px;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+  }
+
+  /* BENEFIT CARD */
+  .benefit-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .benefit-grid.cols-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .benefit-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold-dim);
+    padding: 24px 28px;
+    transition: border-left-color 0.2s, background 0.2s;
+    position: relative;
+  }
+
+  .benefit-card:hover {
+    border-left-color: var(--gold);
+    background: var(--bg-card2);
+  }
+
+  .benefit-card.priority {
+    border-left-color: var(--gold);
+  }
+
+  .benefit-card.action-required {
+    border-left-color: var(--red);
+  }
+
+  .benefit-card.action-required:hover {
+    border-left-color: #e05c5c;
+  }
+
+  .benefit-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    gap: 16px;
+  }
+
+  .benefit-name {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-bright);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .benefit-value {
+    font-family: var(--display);
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .benefit-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .tag-red { background: rgba(201,76,76,0.15); color: #e07070; border: 1px solid rgba(201,76,76,0.3); }
+  .tag-gold { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+  .tag-blue { background: rgba(76,123,201,0.15); color: #7aa0e0; border: 1px solid rgba(76,123,201,0.3); }
+  .tag-green { background: rgba(76,170,107,0.15); color: #6dcc90; border: 1px solid rgba(76,170,107,0.3); }
+  .tag-gray { background: rgba(120,120,140,0.12); color: var(--text-dim); border: 1px solid var(--border); }
+
+  .benefit-desc {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .how-to {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 12px 16px;
+    border-radius: 2px;
+  }
+
+  .how-to-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--gold-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .how-to p {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .how-to p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .expiry {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .expiry span { color: var(--gold-dim); }
+
+  /* PROTECTIONS SECTION */
+  .protection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .protection-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+
+  .protection-icon {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .protection-name {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-bright);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .protection-limit {
+    font-family: var(--display);
+    font-size: 18px;
+    color: var(--blue);
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+  }
+
+  .protection-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+
+  /* POINTS SECTION */
+  .earn-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .earn-table thead tr {
+    background: var(--bg-card2);
+    border-bottom: 1px solid var(--border-gold);
+  }
+
+  .earn-table th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 14px 20px;
+    text-align: left;
+  }
+
+  .earn-table td {
+    padding: 14px 20px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .earn-table tbody tr:hover td { background: var(--bg-card); }
+
+  .earn-table .multiplier {
+    font-family: var(--display);
+    font-size: 24px;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .earn-table .cat {
+    color: var(--text-bright);
+    font-weight: 500;
+  }
+
+  .earn-table .note {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+  }
+
+  /* ALERT BOX */
+  .alert {
+    background: rgba(201,76,76,0.08);
+    border: 1px solid rgba(201,76,76,0.3);
+    border-left: 3px solid var(--red);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .alert-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .alert-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .alert-text strong {
+    color: #e07070;
+    display: block;
+    margin-bottom: 4px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* INFO BOX */
+  .info-box {
+    background: rgba(76,123,201,0.07);
+    border: 1px solid rgba(76,123,201,0.25);
+    border-left: 3px solid var(--blue);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .info-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--text-dim);
+  }
+
+  .info-text strong {
+    color: #7aa0e0;
+    display: block;
+    margin-bottom: 4px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-text span { color: var(--gold-dim); }
+
+  /* CHECKLIST */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+
+  .check-box {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--border-gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .check-item.done .check-box {
+    background: rgba(201,168,76,0.2);
+    border-color: var(--gold);
+  }
+
+  .check-item.done .check-box::after {
+    content: '✓';
+    font-size: 10px;
+    color: var(--gold);
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+
+  .check-item.done .check-label {
+    color: var(--text-dim);
+    text-decoration: line-through;
+  }
+
+  .check-label {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .check-label small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .progress-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .progress-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+  }
+
+  .progress-bar-bg {
+    background: var(--border);
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .header-inner { grid-template-columns: 1fr; padding: 32px 20px 24px; }
+    .value-bar { padding: 16px 20px; }
+    .value-bar-inner { flex-wrap: wrap; gap: 16px; }
+    .val-item { border-right: none; padding: 0; min-width: 120px; }
+    .main { padding: 0 20px 60px; }
+    .nav-inner { padding: 0 20px; }
+    .benefit-grid.cols-2 { grid-template-columns: 1fr; }
+    .protection-grid { grid-template-columns: 1fr 1fr; }
+    .header h1 { font-size: 44px; }
+  }
+
+  @media (max-width: 500px) {
+    .protection-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div class="eyebrow">// BENEFITS INTELLIGENCE BRIEF · MARCH 2026</div>
+      <h1>SAPPHIRE <span>RESERVE</span></h1>
+      <div class="header-sub">CHASE · VISA INFINITE · AUTHORIZED USER READY</div>
+    </div>
+    <div class="fee-badge">
+      <div class="fee-label">Annual Fee</div>
+      <div class="fee-number">$795</div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUE BAR -->
+<div class="value-bar">
+  <div class="value-bar-inner">
+    <div class="val-item">
+      <div class="val-label">Max Annual Value</div>
+      <div class="val-number green">$3,200+</div>
+      <div class="val-note">if fully utilized</div>
+    </div>
+    <div class="val-item">
+      <div class="val-label">Net Cost (Best Case)</div>
+      <div class="val-number gold">-$2,400+</div>
+      <div class="val-note">you profit over fee</div>
+    </div>
+    <div class="val-item">
+      <div class="val-label">Monthly Benefits</div>
+      <div class="val-number blue">$540/yr</div>
+      <div class="val-note">if claimed every month</div>
+    </div>
+    <div class="val-item">
+      <div class="val-label">Activations Required</div>
+      <div class="val-number red">8</div>
+      <div class="val-note">don't skip setup</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('setup', this)">Setup First</button>
+    <button class="nav-btn" onclick="showSection('monthly', this)">Monthly</button>
+    <button class="nav-btn" onclick="showSection('biannual', this)">Biannual</button>
+    <button class="nav-btn" onclick="showSection('annual', this)">Annual</button>
+    <button class="nav-btn" onclick="showSection('protections', this)">Protections</button>
+    <button class="nav-btn" onclick="showSection('points', this)">Points Engine</button>
+    <button class="nav-btn" onclick="showSection('checklist', this)">Activation Checklist</button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- ====== SETUP FIRST ====== -->
+  <div id="setup" class="section active">
+    <div class="section-header">
+      <div>
+        <div class="section-title">SETUP FIRST</div>
+        <div class="section-subtitle">One-time activations that unlock the rest of the card — do these before anything else</div>
+      </div>
+      <div class="section-total">
+        <div class="section-total-label">Max Value</div>
+        <div class="section-total-value">$1,000+</div>
+      </div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-icon">⚡</div>
+      <div class="alert-text">
+        <strong>Action Required — These Don't Auto-Activate</strong>
+        Most of the highest-value benefits on this card require manual enrollment. If you skip setup, you forfeit real money. Apple TV+, Apple Music, DashPass, Lyft, and Peloton credits all require you to link or activate before you can collect.
+      </div>
+    </div>
+
+    <div class="benefit-grid">
+
+      <div class="benefit-card priority">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Global Entry / TSA PreCheck / NEXUS Fee Credit</div>
+          <div class="benefit-value">$120</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gold">One-Time Credit</span>
+          <span class="tag tag-gray">Every 4 Years</span>
+        </div>
+        <div class="benefit-desc">Full reimbursement for the $120 Global Entry application fee (which includes TSA PreCheck). NEXUS also covered. Applies to the primary cardholder and each authorized user separately — so a second person on your account gets their own credit. Global Entry is the clear choice: it includes TSA PreCheck AND expedites customs re-entry from international travel.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Apply for Global Entry at <strong>cbp.gov/travel/trusted-traveler-programs/global-entry</strong>, pay the $120 fee with your CSR, and the credit automatically posts to your statement. No claim needed.</p>
+        </div>
+        <div class="expiry"><span>Renewal window:</span> Renews every 4 years. Plan ahead if yours is expiring.</div>
+      </div>
+
+      <div class="benefit-card action-required">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Apple TV+ Subscription</div>
+          <div class="benefit-value">$156/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-red">Activation Required</span>
+          <span class="tag tag-gold">Ongoing Benefit</span>
+        </div>
+        <div class="benefit-desc">Fully complimentary Apple TV+ subscription — Chase pays the $12.99/month bill directly. No statement credit, no reimbursement loop. If you're currently paying for it, cancel that now and activate through Chase.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Activate at <strong>chase.com/sapphire/reserve/benefits</strong> → link your Apple ID. Must activate separately from Apple Music. Both require activation.</p>
+        </div>
+        <div class="expiry"><span>Valid through:</span> June 22, 2027</div>
+      </div>
+
+      <div class="benefit-card action-required">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Apple Music Subscription</div>
+          <div class="benefit-value">$132/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-red">Activation Required</span>
+          <span class="tag tag-gold">Ongoing Benefit</span>
+        </div>
+        <div class="benefit-desc">Complimentary Apple Music subscription ($10.99/month). Note: this is Individual tier, not Family. If you have a Family plan and need that, this benefit won't cover the cost difference. Still — $132/year recaptured with one click.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Activate separately from Apple TV+ at <strong>chase.com/sapphire/reserve/benefits</strong>. Link your Apple ID. Your existing paid subscription will be paused.</p>
+        </div>
+        <div class="expiry"><span>Valid through:</span> June 22, 2027</div>
+      </div>
+
+      <div class="benefit-card action-required">
+        <div class="benefit-card-header">
+          <div class="benefit-name">DashPass Membership (DoorDash)</div>
+          <div class="benefit-value">$120/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-red">Activation Required</span>
+          <span class="tag tag-gold">Unlocks Monthly Credits</span>
+        </div>
+        <div class="benefit-desc">Complimentary DashPass membership ($9.99/month value), which also unlocks the $25/month in DoorDash promotional credits detailed in the Monthly section. You need DashPass activated first for those credits to flow. This is a gateway benefit — don't skip it.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Add your CSR as payment method in DoorDash app. You'll be prompted to activate DashPass. Complete activation. <strong>Must activate by December 31, 2027.</strong></p>
+        </div>
+        <div class="expiry"><span>Activation deadline:</span> Dec 31, 2027</div>
+      </div>
+
+      <div class="benefit-card action-required">
+        <div class="benefit-card-header">
+          <div class="benefit-name">IHG One Rewards Platinum Elite Status</div>
+          <div class="benefit-value">~$200/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-red">Link Required</span>
+          <span class="tag tag-blue">Hotel Status</span>
+        </div>
+        <div class="benefit-desc">Automatic Platinum Elite status with IHG (Holiday Inn, InterContinental, Kimpton, Indigo, Crowne Plaza, etc.) through December 31, 2027 — no stays required. Benefits include 60% bonus points on IHG stays, room upgrade eligibility, early check-in/late check-out requests, and exclusive member pricing. If you stack with the 2026 Select Hotels credit, IHG properties become doubly lucrative.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Link your IHG One Rewards membership number via the Chase website or mobile app under card benefits. Create an IHG account if you don't have one — it's free.</p>
+        </div>
+        <div class="expiry"><span>Valid through:</span> Dec 31, 2027</div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Reserve Travel Designer</div>
+          <div class="benefit-value">$300/trip</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gold">On-Demand Concierge</span>
+          <span class="tag tag-gray">No Activation Needed</span>
+        </div>
+        <div class="benefit-desc">Access to a dedicated human travel planning concierge. They build custom itineraries based on your travel style, book everything, and remain on-call before and during the trip. Chase values this at $300/trip. Most useful for international trips, honeymoons, or complex multi-city itineraries where an expert saves real time and surfaces options you wouldn't find yourself.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Call the number on the back of your card or access through the Chase Travel portal. Request a Reserve Travel Designer. Give them destination, dates, and preferences — they build from there.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== MONTHLY ====== -->
+  <div id="monthly" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">MONTHLY BENEFITS</div>
+        <div class="section-subtitle">Use-it-or-lose-it credits — they expire at month end and do not roll over</div>
+      </div>
+      <div class="section-total">
+        <div class="section-total-label">Max Annual Value</div>
+        <div class="section-total-value">$540/yr</div>
+      </div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text">
+        <strong>Use It or Lose It — Every Single Month</strong>
+        These credits reset on the 1st of each month and are forfeited if unused. Combined, they're worth $45/month ($540/year) of real value. Building these into your monthly routine is the difference between the card being worth it and not.
+      </div>
+    </div>
+
+    <div class="benefit-grid">
+
+      <div class="benefit-card priority">
+        <div class="benefit-card-header">
+          <div class="benefit-name">DoorDash Credits — Restaurant + Grocery</div>
+          <div class="benefit-value">$25/mo · $300/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-red">Monthly · No Rollover</span>
+          <span class="tag tag-gold">Requires DashPass Active</span>
+        </div>
+        <div class="benefit-desc">
+          Three separate credits each month: <br><br>
+          • <strong>$5 restaurant credit</strong> — applied automatically to a DoorDash restaurant order. Unused portion carries over up to 2 months (max $15 accrued). <br>
+          • <strong>Two $10 grocery/retail credits</strong> — for DashPass-eligible non-restaurant orders (grocery, convenience, retail). Must be used in two separate orders. You forfeit unused amounts if your order is under $10 before fees.<br><br>
+          The grocery credits are underused by most cardholders. DoorDash now covers Petco, Walgreens, CVS, Total Wine, and more — useful for Old Town errands without burning time.
+        </div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Must have DashPass activated with CSR as default payment. Credits appear automatically at checkout. <strong>Use CSR for payment — not Apple Pay</strong>, which is excluded.</p>
+        </div>
+        <div class="expiry"><span>Valid through:</span> Dec 31, 2027</div>
+      </div>
+
+      <div class="benefit-card priority">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Lyft In-App Credits</div>
+          <div class="benefit-value">$10/mo · $120/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-red">Monthly · No Rollover</span>
+          <span class="tag tag-blue">+ 5x Points on Lyft</span>
+        </div>
+        <div class="benefit-desc">$10 in-app credit on Lyft rides each month. Also earns 5x Ultimate Rewards points on top. The credit is added to your Lyft account on the 1st and evaporates at month end. Does not apply to Wait & Save rides, bikes, or scooters. For DC-area use: airport pickups, trips into the city from Old Town, or avoiding parking downtown.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Add your CSR to your Lyft account as a payment method. The $10 credit loads automatically each month. Make sure CSR is selected — not Apple Pay — at checkout.</p>
+        </div>
+        <div class="expiry"><span>Valid through:</span> Sept 30, 2027</div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Peloton Membership Credit</div>
+          <div class="benefit-value">$10/mo · $120/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-red">Activation Required</span>
+          <span class="tag tag-gold">Statement Credit</span>
+        </div>
+        <div class="benefit-desc">$10/month statement credit on eligible Peloton memberships: All-Access ($44/mo), Rental, App+, Guide, App One, or Strength+. If you have a Peloton or use the app, this effectively makes it $34/month (All-Access) or free (App One at $12.99/month). Even if you only use the Peloton app occasionally, the App One plan at $12.99 minus the $10 credit = $2.99/month.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Activate at chase.com/sapphire/reserve/benefits. Then pay for your Peloton membership with CSR. Statement credit posts automatically each month.</p>
+        </div>
+        <div class="expiry"><span>Valid through:</span> Dec 31, 2027 · <span>10x points on equipment purchases over $150</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== BIANNUAL ====== -->
+  <div id="biannual" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">BIANNUAL BENEFITS</div>
+        <div class="section-subtitle">Semi-annual credits — two windows per year, January–June and July–December</div>
+      </div>
+      <div class="section-total">
+        <div class="section-total-label">Max Annual Value</div>
+        <div class="section-total-value">$600/yr</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="alert-icon">ℹ️</div>
+      <div class="info-text">
+        <strong>Window Logic</strong>
+        Each of these benefits offers $150 in a Jan–Jun window and another $150 in a Jul–Dec window. If you don't use the credit in its window, it's gone. Max it with one spend in each half of the year.
+      </div>
+    </div>
+
+    <div class="benefit-grid">
+
+      <div class="benefit-card priority">
+        <div class="benefit-card-header">
+          <div class="benefit-name">StubHub / viagogo Event Credit</div>
+          <div class="benefit-value">$150 × 2 = $300/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-red">Activation Required</span>
+          <span class="tag tag-gold">Jan–Jun + Jul–Dec</span>
+          <span class="tag tag-gray">Valid Through Dec 31, 2027</span>
+        </div>
+        <div class="benefit-desc">Up to $150 statement credit per half-year on StubHub or viagogo purchases. Works for any event: concerts, sports, theatre, anything on either platform. With a birthday itinerary and a kid in tow — sports games, concerts, city events — this one should be easy to consume twice a year. A single Nationals game in good seats or one concert covers a full $150 window.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Activate through chase.com/sapphire/reserve/benefits. Buy tickets on <strong>stubhub.com or viagogo.com</strong> with your CSR. Statement credit posts automatically. <strong>Must activate first</strong> — this one requires enrollment.</p>
+        </div>
+        <div class="expiry"><span>Valid through:</span> Dec 31, 2027</div>
+      </div>
+
+      <div class="benefit-card priority">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Sapphire Reserve Exclusive Tables (Dining)</div>
+          <div class="benefit-value">$150 × 2 = $300/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gold">Jan–Jun + Jul–Dec</span>
+          <span class="tag tag-blue">Via OpenTable</span>
+          <span class="tag tag-gray">Valid Through Jun 30, 2026</span>
+        </div>
+        <div class="benefit-desc">Up to $150 statement credit per half-year at restaurants participating in the Sapphire Reserve Exclusive Tables program — curated restaurants on OpenTable via the Visa Dining Collection and The Infatuation's top picks. 275+ participating restaurants across the U.S. The Infatuation partnership is specifically relevant for DC: they cover the city's best spots. One serious dinner covers a half-year credit.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Go to <strong>OpenTable.com</strong> → verify your CSR → book at a Sapphire Reserve Exclusive Tables partner restaurant → pay with CSR. The statement credit posts automatically up to $150 per period. Note: look for the Visa Dining Collection badge or Infatuation-curated tags.</p>
+        </div>
+        <div class="expiry"><span>Valid through:</span> June 30, 2026 — <strong>this benefit expires mid-year, use H1 credit soon</strong></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== ANNUAL ====== -->
+  <div id="annual" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">ANNUAL BENEFITS</div>
+        <div class="section-subtitle">Bigger credits and perks — some auto-apply, some need booking strategy</div>
+      </div>
+      <div class="section-total">
+        <div class="section-total-label">Max Annual Value</div>
+        <div class="section-total-value">$1,750+</div>
+      </div>
+    </div>
+
+    <div class="benefit-grid">
+
+      <div class="benefit-card priority">
+        <div class="benefit-card-header">
+          <div class="benefit-name">$300 Annual Travel Credit</div>
+          <div class="benefit-value">$300/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-green">Auto-Applied</span>
+          <span class="tag tag-gold">Extremely Broad Definition</span>
+        </div>
+        <div class="benefit-desc">The most flexible credit on the card. Chase's definition of "travel" is wide enough to cover almost any transit-related purchase: airlines, hotels, Amtrak, Uber/Lyft, parking garages, tolls, parking meters, campgrounds, Airbnb, cruise lines, travel agencies, ferries, and bus tickets. You'll likely burn through this without thinking about it. This credit effectively reduces your annual fee from $795 to $495 immediately.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Just use your CSR for any travel purchase — no portal required, no enrollment. The first $300 in travel charges is automatically reimbursed via statement credit. It's applied in real time, not at year end.</p>
+        </div>
+      </div>
+
+      <div class="benefit-card priority">
+        <div class="benefit-card-header">
+          <div class="benefit-name">The Edit by Chase Travel — Hotel Credit</div>
+          <div class="benefit-value">$250 × 2 = $500/yr</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gold">Anytime in 2026</span>
+          <span class="tag tag-blue">2-Night Minimum</span>
+          <span class="tag tag-green">Earn Hotel Points Too</span>
+        </div>
+        <div class="benefit-desc">Two separate $250 statement credits for prepaid ("Pay Now") stays of 2+ nights at The Edit by Chase Travel — a curated portfolio of 1,100+ luxury hotels. The Edit properties also include complimentary breakfast for two, a $100 property credit, and room upgrade eligibility. Stack with hotel loyalty numbers (Hyatt, Marriott, etc.) to still earn points. The average total value per Edit stay including perks is reportedly $550+. In 2026, both credits are usable anytime — no half-year window restriction.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Book at <strong>theeditbychase.com</strong> or through the Chase Travel portal → filter for Edit properties → select "Pay Now" prepaid rate → pay with CSR. Statement credit applies automatically. Add your hotel loyalty number at booking to earn program points.</p>
+        </div>
+        <div class="expiry"><span>2026 note:</span> Both $250 credits usable anytime Jan–Dec 2026. Two-night minimum per stay required.</div>
+      </div>
+
+      <div class="benefit-card priority">
+        <div class="benefit-card-header">
+          <div class="benefit-name">$250 Select Chase Travel Hotels Credit (2026 Only)</div>
+          <div class="benefit-value">$250 · 2026 only</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-red">2026 Only — One-Time</span>
+          <span class="tag tag-gold">IHG, Omni, Virgin, Montage</span>
+          <span class="tag tag-blue">Stackable with Edit</span>
+        </div>
+        <div class="benefit-desc">A separate 2026-only bonus credit (distinct from The Edit) for prepaid 2-night stays at: IHG Hotels & Resorts, Montage, Pendry, Omni, Virgin Hotels, Minor Hotels, Pan Pacific. Expert tip: if you find an IHG property that's ALSO on The Edit list, you may be able to stack both credits on a single booking — effectively making a 2-night stay nearly free.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Book through Chase Travel for a prepaid stay at one of the qualifying chains. Auto-applied. Check whether the property also appears in The Edit for potential stacking. <strong>Expires Dec 31, 2026.</strong></p>
+        </div>
+        <div class="expiry"><span>Critical:</span> 2026 calendar year only. Use it before Dec 31, 2026.</div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Priority Pass Select + Chase Sapphire Lounges</div>
+          <div class="benefit-value">$469+ value</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gold">Unlimited Visits</span>
+          <span class="tag tag-blue">+2 Free Guests</span>
+          <span class="tag tag-gray">1,300+ Lounges</span>
+        </div>
+        <div class="benefit-desc">Unlimited access to 1,300+ Priority Pass lounges worldwide plus all Chase Sapphire Lounges (BOS, LAS, LGA, JFK, PHL, PHX, SAN — LAX and DFW coming). Also includes select Air Canada Maple Leaf Lounges when flying Star Alliance. Up to two guests free at Sapphire Lounges. Priority Pass membership alone runs $469/year — you get it included. At DCA and IAD, check which Priority Pass lounges are available for your terminal before trips.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Download the Priority Pass app and activate with your CSR (one-time setup via chase.com). Show the app at lounge check-in. For Sapphire Lounges, show your physical card. Guest fees may apply beyond two at some properties.</p>
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Air Canada Maple Leaf Lounge Access</div>
+          <div class="benefit-value">$236 est.</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-blue">Star Alliance Flights</span>
+          <span class="tag tag-gray">+1 Guest Free</span>
+        </div>
+        <div class="benefit-desc">Access to select Air Canada Maple Leaf Lounges and Air Canada Cafés in the US, Canada, and Europe when departing on a Star Alliance member airline. You + 1 guest free. Additional guests pay $59. Relevant if you fly United, Lufthansa, ANA, Air Canada, or any other Star Alliance carrier internationally. Increasingly relevant for transatlantic travel.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Show your CSR and a valid same-day Star Alliance flight boarding pass at the Maple Leaf Lounge reception. No app needed — physical card is the credential.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+    <div style="font-family: var(--mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;">$75K Spend Threshold Unlocks (Bonus Tier)</div>
+
+    <div class="benefit-grid cols-2">
+      <div class="benefit-card">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Southwest A-List Status + $500 SW Credit</div>
+          <div class="benefit-value">$750+ value</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gray">Requires $75K Annual Spend</span>
+          <span class="tag tag-blue">Via Chase Travel</span>
+        </div>
+        <div class="benefit-desc">Spending $75K/year unlocks Southwest A-List status (priority boarding, 25% SW points bonus, free same-day standby) plus a $500 SW Airlines credit for Chase Travel bookings. Worth ~$750+ in combined value. Realistic if you funnel all business and personal expenses through the card.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Automatic upon hitting $75K calendar year spend. Link your SW Rapid Rewards number to your Chase account to receive status.</p>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-header">
+          <div class="benefit-name">IHG Diamond + Hyatt Explorist + Shops Credit</div>
+          <div class="benefit-value">$400+ value</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gray">Requires $75K Annual Spend</span>
+        </div>
+        <div class="benefit-desc">Also unlocks: IHG Diamond Elite status (top tier, up from Platinum), World of Hyatt Explorist status (mid-2026+), and $250 in The Shops at Chase credit. Hyatt Explorist gets you free breakfast at most properties and suite upgrades.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>Automatic upon $75K spend. Ensure IHG and Hyatt loyalty numbers are linked to Chase account.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PROTECTIONS ====== -->
+  <div id="protections" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">TRAVEL & PURCHASE PROTECTIONS</div>
+        <div class="section-subtitle">The most comprehensive suite of any travel card — these replace separate insurance purchases</div>
+      </div>
+      <div class="section-total">
+        <div class="section-total-label">Replacement Value</div>
+        <div class="section-total-value">Priceless</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="alert-icon">ℹ️</div>
+      <div class="info-text">
+        <strong>Key Rule: Pay with Your CSR to Activate Coverage</strong>
+        Nearly all protections require you to charge the qualifying purchase (flight, hotel, rental car) to your CSR. Partial payment counts for travel protections — even if you use points, the taxes/fees must be charged to the card. For rental cars, decline the dealer's CDW every time.
+      </div>
+    </div>
+
+    <div class="protection-grid">
+
+      <div class="protection-card">
+        <div class="protection-icon">✈️</div>
+        <div class="protection-name">Trip Cancellation / Interruption</div>
+        <div class="protection-limit">$10K/traveler · $20K/trip</div>
+        <div class="protection-desc">Covers pre-paid, non-refundable travel if cancelled or interrupted due to illness, severe weather, or other covered reasons. Best-in-class limits on any travel card.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">⏱️</div>
+        <div class="protection-name">Trip Delay Reimbursement</div>
+        <div class="protection-limit">$500/ticket</div>
+        <div class="protection-desc">If your flight is delayed 6+ hours, covers meals, lodging, and incidentals. Triggers faster than most cards (many require 12 hours). Applies to all travelers on the same booking.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">🧳</div>
+        <div class="protection-name">Baggage Delay Insurance</div>
+        <div class="protection-limit">$100/day · 5 days</div>
+        <div class="protection-desc">If checked bags are delayed 6+ hours, reimburses essential purchases (clothing, toiletries). $100/day for up to 5 days. File claim within 60 days of delay.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">💼</div>
+        <div class="protection-name">Lost Luggage Reimbursement</div>
+        <div class="protection-limit">$3,000/passenger</div>
+        <div class="protection-desc">Covers checked and carry-on bags that are lost or damaged by a carrier. $3,000 per passenger is industry-leading. Applies to you and immediate family members.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">🚗</div>
+        <div class="protection-name">Primary Auto Rental CDW</div>
+        <div class="protection-limit">Primary Coverage</div>
+        <div class="protection-desc"><strong>Primary</strong> (not secondary) — meaning you don't need to file with your own car insurance first. Covers damage/theft on most rental vehicles. Always decline the rental counter's CDW.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">🚁</div>
+        <div class="protection-name">Emergency Evacuation & Transport</div>
+        <div class="protection-limit">Unlimited</div>
+        <div class="protection-desc">Covers emergency medical evacuation and transportation. No stated dollar cap. Must be authorized through the benefit provider — don't arrange independently or you lose the benefit.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">🏥</div>
+        <div class="protection-name">Emergency Medical & Dental</div>
+        <div class="protection-limit">$2,500</div>
+        <div class="protection-desc">Up to $2,500 for emergency medical or dental treatment while traveling. Not a substitute for travel medical insurance on long international trips, but a meaningful backstop.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">🛡️</div>
+        <div class="protection-name">Purchase Protection</div>
+        <div class="protection-limit">$10K/claim · $50K/yr</div>
+        <div class="protection-desc">Covers new purchases against damage or theft for 120 days from purchase date. Up to $10,000 per claim and $50,000 per year. Buy expensive electronics or gear with CSR.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">↩️</div>
+        <div class="protection-name">Return Protection</div>
+        <div class="protection-limit">$500/item · $1,000/yr</div>
+        <div class="protection-desc">If a retailer won't accept a return within 90 days, Chase reimburses you up to $500 per item. Underused but genuinely valuable for "all sales final" purchases.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">🔒</div>
+        <div class="protection-name">Extended Warranty Protection</div>
+        <div class="protection-limit">+1 Year</div>
+        <div class="protection-desc">Extends manufacturer warranties of 3 years or less by 1 additional year. Buy appliances, electronics, and gear on CSR. Adds meaningful value on high-cost purchases.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">📱</div>
+        <div class="protection-name">Cell Phone Protection</div>
+        <div class="protection-limit">Per Plan Terms</div>
+        <div class="protection-desc">Coverage for cell phones listed on your monthly wireless bill. Must pay the wireless bill with CSR. Covers damage and theft — check the benefit guide for deductible terms.</div>
+      </div>
+
+      <div class="protection-card">
+        <div class="protection-icon">🚘</div>
+        <div class="protection-name">Roadside Assistance</div>
+        <div class="protection-limit">On Demand</div>
+        <div class="protection-desc">24/7 roadside assistance dispatch for towing, battery jump, flat tire, lockout, and fuel delivery. Service fees may apply depending on situation. Call the number on the back of your card.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== POINTS ENGINE ====== -->
+  <div id="points" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">POINTS ENGINE</div>
+        <div class="section-subtitle">Earn rates, redemption strategy, and transfer partners — how to maximize every dollar spent</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="alert-icon">💡</div>
+      <div class="info-text">
+        <strong>Points Boost — Up to 2¢/Point on Select Redemptions</strong>
+        The new Points Boost program lets you redeem Ultimate Rewards at up to 2x value on rotating premium flights and Edit hotels through Chase Travel. This is a step-change from the old 1.5¢ rate. Watch for eligible offers before booking travel — you can effectively double the value of every point sitting in your account.
+      </div>
+    </div>
+
+    <table class="earn-table">
+      <thead>
+        <tr>
+          <th>Multiplier</th>
+          <th>Category</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="multiplier">10x</span></td>
+          <td class="cat">Hotels &amp; Car Rentals via Chase Travel</td>
+          <td class="note">Book through Chase Travel portal. Stacks with hotel loyalty points.</td>
+        </tr>
+        <tr>
+          <td><span class="multiplier">10x</span></td>
+          <td class="cat">Peloton Equipment Purchases $150+</td>
+          <td class="note">Through Dec 31, 2027. Up to $5,000 in purchases. Bikes, Tread, Row, accessories.</td>
+        </tr>
+        <tr>
+          <td><span class="multiplier">5x</span></td>
+          <td class="cat">Air Travel via Chase Travel</td>
+          <td class="note">Book flights through Chase Travel portal for full 5x. Direct airline booking earns 3x.</td>
+        </tr>
+        <tr>
+          <td><span class="multiplier">5x</span></td>
+          <td class="cat">Lyft Rides</td>
+          <td class="note">Through Sept 30, 2027. Plus $10/month in-app credits. Best combined ride-share value.</td>
+        </tr>
+        <tr>
+          <td><span class="multiplier">3x</span></td>
+          <td class="cat">Dining Worldwide</td>
+          <td class="note">Restaurants, takeout, eligible delivery. Broad definition — most food spend qualifies.</td>
+        </tr>
+        <tr>
+          <td><span class="multiplier">3x</span></td>
+          <td class="cat">Direct Airline Purchases</td>
+          <td class="note">Booked directly with airline (not Chase Travel). Upgrades, checked bag fees included.</td>
+        </tr>
+        <tr>
+          <td><span class="multiplier">3x</span></td>
+          <td class="cat">Other Travel (Direct)</td>
+          <td class="note">Hotels, rental cars, cruises, parking — when booked direct, not through Chase.</td>
+        </tr>
+        <tr>
+          <td><span class="multiplier">1x</span></td>
+          <td class="cat">All Other Purchases</td>
+          <td class="note">Baseline on everything else. Consider pairing with a 2x flat-rate card for non-bonus spend.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr class="divider">
+    <div style="font-family: var(--mono); font-size: 11px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;">Redemption Strategy — Best to Worst</div>
+
+    <div class="benefit-grid cols-2">
+      <div class="benefit-card priority">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Transfer to Hyatt (Best Value)</div>
+          <div class="benefit-value">1.7–2.5¢/pt</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gold">Highest CPP Potential</span>
+          <span class="tag tag-green">1:1 Transfer</span>
+        </div>
+        <div class="benefit-desc">World of Hyatt consistently delivers the best cents-per-point value in the Ultimate Rewards ecosystem. Luxury city hotels (especially standard rooms during high-demand periods) often yield 2–4¢/point. Transfer 1:1 from Chase to Hyatt instantly.</div>
+        <div class="how-to">
+          <div class="how-to-label">Transfer Partners (1:1 ratio)</div>
+          <p><strong>Airlines:</strong> United, Southwest, British Airways, Air France/KLM, Singapore, Air Canada, Iberia, JetBlue, Emirates, Air India, Virgin Atlantic, Aer Lingus, Turkish Airlines<br><br><strong>Hotels:</strong> Hyatt, IHG, Marriott</p>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Points Boost via Chase Travel</div>
+          <div class="benefit-value">Up to 2¢/pt</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gold">Premium Cabins + Edit Hotels</span>
+          <span class="tag tag-blue">Rotating Offers</span>
+        </div>
+        <div class="benefit-desc">New in 2025/2026 — Points Boost allows redemption at up to 2¢/point on select premium flight cabins and Edit hotel bookings. Check the Chase Travel portal before any premium travel booking for active Boost offers. Better than fixed-value in many scenarios.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>When browsing Chase Travel, look for the "Points Boost" badge on eligible bookings. The system automatically applies the better rate between Boost and your standard rate.</p>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Chase Travel Portal (Standard)</div>
+          <div class="benefit-value">1–1.5¢/pt</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gray">Baseline Redemption</span>
+        </div>
+        <div class="benefit-desc">Without Points Boost, Chase Travel gives 1¢/point on most bookings. This is the floor, not the target. Never pay cash for something you could book with points at a better CPP through transfers.</div>
+        <div class="how-to">
+          <div class="how-to-label">Avoid</div>
+          <p>Don't redeem for gift cards, cash back, or Amazon purchases — these give 1¢ or less per point and are a waste of valuable UR currency.</p>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-header">
+          <div class="benefit-name">Points + Cash via The Edit</div>
+          <div class="benefit-value">~2¢/pt</div>
+        </div>
+        <div class="benefit-tags">
+          <span class="tag tag-gold">Points Boost Eligible</span>
+          <span class="tag tag-blue">Hotel Points Stack</span>
+        </div>
+        <div class="benefit-desc">Edit bookings are Points Boost eligible (up to 2¢/pt) AND you can use Points + Cash on them. Pay part in points, part in cash, still get the $250 Edit credit on the cash portion, and still earn hotel loyalty points on the full stay value. Triple dip.</div>
+        <div class="how-to">
+          <div class="how-to-label">How to Use</div>
+          <p>At checkout on an Edit property, select "Points + Pay" and set your split. Keep the cash portion at $250 or less to maximize the credit. Add hotel loyalty number to earn program points on full stay value.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CHECKLIST ====== -->
+  <div id="checklist" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">ACTIVATION CHECKLIST</div>
+        <div class="section-subtitle">Everything you need to do to unlock full card value — in priority order</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <div class="progress-label">Activation Progress</div>
+        <div class="progress-count" id="progress-count">0 / 11 complete</div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-bar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div style="font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;">Immediate (Do Today)</div>
+        <div class="checklist" id="checklist-items">
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Activate Apple TV+
+              <small>chase.com/sapphire/reserve/benefits → link Apple ID</small>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Activate Apple Music
+              <small>Separate activation from Apple TV+ — same portal</small>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Activate DashPass on DoorDash
+              <small>Add CSR as default payment → activate DashPass when prompted</small>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Link CSR to Lyft account
+              <small>Add CSR as payment → $10 credit loads on the 1st each month</small>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Link IHG One Rewards number to Chase account
+              <small>chase.com → card benefits → IHG status enrollment</small>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Activate StubHub / viagogo credit
+              <small>Requires enrollment before purchases qualify — do this before buying any tickets</small>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Activate Priority Pass via Chase app
+              <small>Download Priority Pass app → activate with CSR for lounge access</small>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Apply for / renew Global Entry
+              <small>cbp.gov — pay $120 fee with CSR, auto-reimbursed</small>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Activate Peloton credit (if applicable)
+              <small>chase.com → benefits → Peloton enrollment. Pay membership with CSR.</small>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Link OpenTable account to CSR for Exclusive Tables dining credit
+              <small>opentable.com → verify CSR → book at Visa Dining Collection / Infatuation partner</small>
+            </div>
+          </div>
+
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box"></div>
+            <div class="check-label">Pay phone bill with CSR to activate cell phone protection
+              <small>Switch your Verizon/AT&T/T-Mobile autopay to CSR — activates coverage</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <div style="font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;">Monthly Recurring (Calendar It)</div>
+        <div class="benefit-desc" style="margin-bottom: 0;">
+          <strong>1st of each month:</strong> Lyft credit loads. Use at least one Lyft ride with CSR selected (not Apple Pay) to capture the $10.<br><br>
+          <strong>Any time monthly:</strong> Use DoorDash for a restaurant order ($5 credit) + two non-restaurant orders ($10 + $10 credits). Order must exceed $10 before fees to capture the full grocery credit.<br><br>
+          <strong>Watch for expiration:</strong> <strong style="color: var(--red);">Exclusive Tables dining credit (H1: use before June 30, 2026)</strong> — the $150 January–June window expires at end of June 2026.<br><br>
+          <strong>H2 StubHub window:</strong> July 1 opens a fresh $150 in StubHub credits. Plan a concert, game, or event in advance.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-text">Chase Sapphire Reserve® · Annual Fee: <span>$795</span> · Max Value: <span>$3,200+</span> · Net Position (Best Case): <span>+$2,400+</span></div>
+  <div class="footer-text">Last updated: <span>March 2026</span> · Benefits subject to change · Verify at chase.com/sapphire/reserve</div>
+</div>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('.check-item');
+    const done = document.querySelectorAll('.check-item.done').length;
+    const total = items.length;
+    document.getElementById('progress-count').textContent = `${done} / ${total} complete`;
+    document.getElementById('progress-bar').style.width = `${(done / total) * 100}%`;
+  }
+</script>
+</body>
+</html>
